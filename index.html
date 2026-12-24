@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Molekula — Прайс та виїзна хімчистка (Кривий Ріг)</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card: #1a1a1a;
+      --card-border: #2b2b2b;
+      --accent: #f2b705;
+      --accent-dark: #c99600;
+      --text: #f5f5f5;
+      --muted: #a8a8a8;
+      --telegram: #229ed9;
+      --viber: #7360f2;
+      --call: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 96px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      padding: 20px 0 12px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 20px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .logo {
+      display: inline-block;
+      background: var(--accent);
+      color: #111;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.8rem;
+      padding: 4px 18px;
+      border-radius: 6px;
+      letter-spacing: -0.5px;
+      transform: skewX(-6deg);
+    }
+
+    .location-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: #fff;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-tg { background: var(--telegram); }
+    .btn-viber { background: var(--viber); }
+    .btn-call { background: var(--call); color: #091e10; }
+    .btn-accent { background: var(--accent); color: #111; }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 16px;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    section {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card-full {
+      grid-column: 1 / -1;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #242424;
+      font-size: 0.95rem;
+    }
+
+    .price-row:last-child {
+      border-bottom: none;
+    }
+
+    .price-name {
+      color: var(--text);
+    }
+
+    .price-note {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    .price-val {
+      color: var(--accent);
+      font-weight: 800;
+      white-space: nowrap;
+      font-size: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    thead th {
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    thead th:nth-child(2),
+    thead th:nth-child(3),
+    tbody td:nth-child(2),
+    tbody td:nth-child(3) {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px;
+      border-bottom: 1px solid #242424;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .val-accent {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .generator-banner {
+      background: var(--accent);
+      color: #111;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      margin: 18px 0 12px;
+    }
+
+    .notes {
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: #141414;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .notes p + p {
+      margin-top: 6px;
+    }
+
+    .contacts-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 20px;
+    }
+
+    .phone-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .phone-card {
+      background: #141414;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .phone-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .phone-number {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+      margin: 4px 0 10px;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 15, 15, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--card-border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+
+    .bottom-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 24px;
+      padding-bottom: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2,
+      .phone-list {
+        grid-template-columns: 1fr;
+      }
+
+      .logo {
+        font-size: 1.55rem;
+      }
+
+      .btn {
+        font-size: 0.88rem;
+        padding: 11px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-row">
+        <span class="logo">Molekula</span>
+        <span class="location-badge">Кривий Ріг • Ціни, грн</span>
+      </div>
+      <p class="subtitle">
+        Виїзна хімчистка м’яких меблів, матраців та салонів авто. Надішліть фото в месенджер для попередньої оцінки вартості.
+      </p>
+      <div class="cta-grid">
+        <a class="btn btn-tg js-tg-primary" href="#">Telegram</a>
+        <a class="btn btn-viber js-viber-primary" href="#">Viber</a>
+        <a class="btn btn-call js-call-primary" href="#">Зателефонувати</a>
+      </div>
+    </header>
+
+    <nav class="nav-pills" aria-label="Розділи прайсу">
+      <a class="pill" href="#furniture">Меблі</a>
+      <a class="pill" href="#mattresses">Матраци та інше</a>
+      <a class="pill" href="#detailing">Повна хімчистка авто</a>
+      <a class="pill" href="#car-interior">Салон авто (окремо)</a>
+      <a class="pill" href="#contacts">Контакти</a>
+    </nav>
+
+    <section id="furniture">
+      <h2 class="section-title">Хімчистка меблів</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Дивани</h3>
+          <div class="price-row">
+            <span class="price-name">Невеликий диван до 1,6 м</span>
+            <span class="price-val">від 1 400*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Прямий диван 1,6–2,2 м</span>
+            <span class="price-val">від 1 900*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Кутовий диван до 2,8 м</span>
+            <span class="price-val">від 2 300*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Великий / П-подібний диван</span>
+            <span class="price-val">від 2 900*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Спальне місце, додатково</span>
+            <span class="price-val">від 300*</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Крісла та стільці</h3>
+          <div class="price-row">
+            <span class="price-name">Крісло</span>
+            <span class="price-val">від 500*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Крісло-ліжко</span>
+            <span class="price-val">від 650*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Стілець: м’яке сидіння</span>
+            <span class="price-val">від 150*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Стілець: сидіння та спинка</span>
+            <span class="price-val">від 250*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Офісне крісло</span>
+            <span class="price-val">від 350*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Невеликий пуф</span>
+            <span class="price-val">від 250*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Подушка до 50 × 50 см</span>
+            <span class="price-val">від 100*</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mattresses">
+      <h2 class="section-title">Матраци та додаткові послуги</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Матраци</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Ширина</th>
+                <th>1 сторона</th>
+                <th>2 сторони</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>До 90 см</td>
+                <td class="val-accent">від 700*</td>
+                <td class="val-accent">від 1 200*</td>
+              </tr>
+              <tr>
+                <td>91–140 см</td>
+                <td class="val-accent">від 900*</td>
+                <td class="val-accent">від 1 400*</td>
+              </tr>
+              <tr>
+                <td>141–180 см</td>
+                <td class="val-accent">від 1 100*</td>
+                <td class="val-accent">від 1 600*</td>
+              </tr>
+              <tr>
+                <td>181–200 см</td>
+                <td class="val-accent">від 1 300*</td>
+                <td class="val-accent">від 1 900*</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Додаткові послуги</h3>
+          <div class="price-row">
+            <span class="price-name">Узголів’я ліжка</span>
+            <span class="price-val">від 500*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">
+              Синтетичний килим / ковролін, м²
+              <span class="price-note">Лише килими з низьким ворсом.</span>
+            </span>
+            <span class="price-val">від 100*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Дитяче автокрісло / бустер</span>
+            <span class="price-val">від 650*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Прогулянковий візок</span>
+            <span class="price-val">від 800*</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="detailing">
+      <h2 class="section-title">Детейлінг авто</h2>
+      <div class="grid-2">
+        <div class="card card-full">
+          <h3>Повна хімчистка салону</h3>
+          <div class="price-row">
+            <span class="price-name">Компактне авто</span>
+            <span class="price-val">від 4 000*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Седан / хетчбек</span>
+            <span class="price-val">від 4 500*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">SUV / кросовер</span>
+            <span class="price-val">від 5 500*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">7 місць / мінівен</span>
+            <span class="price-val">від 6 500*</span>
+          </div>
+          <p class="price-note" style="margin-top: 10px;">
+            Без демонтажу салону. Надішліть фото та модель авто — оцінимо вартість.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="car-interior">
+      <h2 class="section-title">Салон авто — сидіння та дод. послуги</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Послуги</h3>
+          <div class="price-row">
+            <span class="price-name">Текстильні сидіння, комплект</span>
+            <span class="price-val">від 2 100*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Шкіряні сидіння, комплект</span>
+            <span class="price-val">від 2 500*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">
+              Підтримувальне прибирання¹
+              <span class="price-note">Пилосос, пластик, скло.</span>
+            </span>
+            <span class="price-val">від 1 300*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Багажник</span>
+            <span class="price-val">від 500*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Стеля, після огляду</span>
+            <span class="price-val">від 900*</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">
+              Догляд за шкірою після очищення²
+              <span class="price-note">Якщо не входить у пакет.</span>
+            </span>
+            <span class="price-val">від 500*</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Умови та доплати</h3>
+          <div class="price-row">
+            <span class="price-name">Складні забруднення та шерсть</span>
+            <span class="price-val">окрема оцінка</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Додаткова робота</span>
+            <span class="price-val">500 грн/год</span>
+          </div>
+          <div class="price-row">
+            <span class="price-name">Додаткове досушування</span>
+            <span class="price-val">500 грн / до 1 год</span>
+          </div>
+          <p class="price-note" style="margin-top: 12px;">
+            Усі доплати погоджуємо заздалегідь.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="generator-banner">
+      <span>Робота від генератора</span>
+      <span>+300 грн</span>
+    </div>
+
+    <div class="notes">
+      <p><strong>Мінімальне замовлення — 1 200 грн.</strong></p>
+      <p>Розмір кутового дивана — за більшою стороною.</p>
+      <p>Остаточна вартість — після оцінки за фото.</p>
+      <p>* Вартість залежить від стану автомобіля або меблів.</p>
+    </div>
+
+    <section id="contacts" class="contacts-box">
+      <h2 class="section-title" style="margin-bottom: 6px;">Зв’язатися з Molekula</h2>
+      <p style="color: var(--muted); font-size: 0.92rem;">
+        На обох номерах працюють дзвінки, Telegram та Viber.
+      </p>
+      <div class="phone-list">
+        <div class="phone-card">
+          <div class="phone-label">Основний номер</div>
+          <a class="phone-number js-call-primary" href="#">098 776 0995</a>
+          <div class="mini-actions">
+            <a class="mini-btn btn-tg js-tg-primary" href="#">Telegram</a>
+            <a class="mini-btn btn-viber js-viber-primary" href="#">Viber</a>
+            <a class="mini-btn btn-call js-call-primary" href="#">Дзвінок</a>
+          </div>
+        </div>
+        <div class="phone-card">
+          <div class="phone-label">Додатковий номер</div>
+          <a class="phone-number js-call-secondary" href="#">098 776 0810</a>
+          <div class="mini-actions">
+            <a class="mini-btn btn-tg js-tg-secondary" href="#">Telegram</a>
+            <a class="mini-btn btn-viber js-viber-secondary" href="#">Viber</a>
+            <a class="mini-btn btn-call js-call-secondary" href="#">Дзвінок</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Molekula — Виїзна хімчистка у Кривому Розі
+    </footer>
+  </div>
+
+  <div class="bottom-bar" aria-label="Швидкий зв'язок">
+    <div class="bottom-bar-inner">
+      <a class="btn btn-tg js-tg-primary" href="#">Telegram</a>
+      <a class="btn btn-viber js-viber-primary" href="#">Viber</a>
+      <a class="btn btn-accent js-call-primary" href="#">Подзвонити</a>
+    </div>
+  </div>
+
+  <script>
+    const CONTACTS = {
+      primary: {
+        raw: "380987760995",
+        display: "098 776 0995"
+      },
+      secondary: {
+        raw: "380987760810",
+        display: "098 776 0810"
+      }
+    };
+
+    function makeLinks(num) {
+      return {
+        tel: "tel:+" + num.raw,
+        tg: "https://t.me/+" + num.raw,
+        viber: "viber://chat?number=%2B" + num.raw
+      };
+    }
+
+    const pLinks = makeLinks(CONTACTS.primary);
+    const sLinks = makeLinks(CONTACTS.secondary);
+
+    document.querySelectorAll(".js-call-primary").forEach(el => el.href = pLinks.tel);
+    document.querySelectorAll(".js-tg-primary").forEach(el => {
+      el.href = pLinks.tg;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    });
+    document.querySelectorAll(".js-viber-primary").forEach(el => el.href = pLinks.viber);
+
+    document.querySelectorAll(".js-call-secondary").forEach(el => el.href = sLinks.tel);
+    document.querySelectorAll(".js-tg-secondary").forEach(el => {
+      el.href = sLinks.tg;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    });
+    document.querySelectorAll(".js-viber-secondary").forEach(el => el.href = sLinks.viber);
+  </script>
+</body>
+</html>
